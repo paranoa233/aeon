@@ -307,6 +307,14 @@ def test_autoarima_respects_small_max_orders():
     assert 0 <= forecaster.q_ <= 1
 
 
+def test_autoarima_respects_zero_max_d():
+    """AutoARIMA should not difference when max_d is zero."""
+    y_local = np.arange(50, dtype=float)
+    forecaster = AutoARIMA(max_d=0)
+    forecaster.fit(y_local)
+    assert forecaster.d_ == 0
+
+
 def test_autoarima_predict_matches_wrapped_predict():
     """_predict should be a thin wrapper around final_model_.predict."""
     forecaster = AutoARIMA()
